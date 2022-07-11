@@ -20,7 +20,7 @@ Now clone stratagus and build:
 git clone git@github.com:Wargus/stratagus.git
 mkdir build-stratagus
 cd build-stratagus
-CXX=/opt/homebrew/bin/g++-11 CC=/opt/homebrew/bin/gcc-11 cmake ../stratagus
+CXX=$(brew --prefix)/bin/g++-11 CC=$(brew --prefix)/bin/gcc-11 cmake ../stratagus
 make
 sudo make install
 ```
