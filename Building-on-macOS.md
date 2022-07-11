@@ -12,7 +12,7 @@ git clone https://github.com/LuaDist/toluapp.git
 mkdir build-tolua
 cd build-tolua
 cmake ../toluapp
-make
+make -j$(nproc)
 sudo make install
 ```
 Now clone stratagus and build:
@@ -21,7 +21,7 @@ git clone git@github.com:Wargus/stratagus.git
 mkdir build-stratagus
 cd build-stratagus
 CXX=$(brew --prefix)/bin/g++-11 CC=$(brew --prefix)/bin/gcc-11 cmake ../stratagus
-make
+make -j$(nproc)
 sudo make install
 ```
 Next I had errors using the default file limits on macOS, so I followed the directions here(https://superuser.com/a/838840).
