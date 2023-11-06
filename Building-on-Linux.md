@@ -9,7 +9,7 @@ So first install the dependency packages for building (tested on Ubuntu 20.04 an
 
 # Compile the source code
 Clone the stratagus source code and change directory
-`git clone https://github.com/Wargus/stratagus.git && cd stratagus`
+`git clone --recurse-submodules https://github.com/Wargus/stratagus.git && cd stratagus`
 
 After that run the `cmake` command
 
