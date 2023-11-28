@@ -101,6 +101,8 @@ boundry tiles
 ```
 ## Tileset generator
 
+The extended tileset generator does not save the generated tileset to a file, but stores it only in RAM. Thus, it should be started each time the base tileset is loaded from a file. This behavior is done intentionally to avoid the possibility of using a tilesets generated from copyrighted graphics (e.g. warcraft 2) elsewhere.
+
 Tileset generator usage (this must be called after the main tileset has been loaded by `DefineTileset()`.):
 ```lua
 GenerateExtendedTileset(
