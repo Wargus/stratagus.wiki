@@ -48,7 +48,7 @@ Base tileset (wc2 summer by example)
 00bx            human walls
 00cx            orc walls
 
-boundry tiles
+boundary tiles
 
 09..            orc wall
 08..            human wall
@@ -80,7 +80,7 @@ Extended tileset (wc2 summer by example)
 101x            solid cliff
 102x            solid ramp
 
-boundry tiles
+boundary tiles
 
 11..            cliff and dark coast lowground
 12..            cliff and dark grass lowground
@@ -124,10 +124,10 @@ GenerateExtendedTileset(
         Second "terrain-name" in the slot definition is for mixed type.
 
       list-of-flags-for-all-tiles-of-this-slot: 
-        comma separated list of flags wihich are common for all tiles in this slot
+        comma separated list of flags which are common for all tiles in this slot
 
       dst:
-        single agrgument (number or table) at position 1.
+        single argument (number or table) at position 1.
         index of defined tile (or set of indexes). Each slot consist of 16 tiles only. 
         For extended tileset indexes must be greater than already defined.
         Each slot's indexes set starts from xxx0 and ended with xxxF (where description of xxx see in PUD format explanation)
