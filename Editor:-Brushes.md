@@ -26,7 +26,7 @@ Two types of brushes are currently available:
 2. `Decoration` Allows you to place pre-formed (or generated) patches of tiles on the map. It could be ramps for example. You can write any generator that will produce the tile patches you want. You pass to the engine the possible options for a given brush, then when the generator is called, it determines what values are selected by the user in the UI[1] for each of the options and, based on this, generates a set of tiles.
 > _[1] BrushesUI automatically generates drop-down lists for each generator option so that the user can select the right combination of them to get the desired decoration._
 
-There are still plans to implement `MultyTile` type, which will allow you to select several different tiles at once in a certain sequence and draw in patches at once. Part of the functionality will overlap with `Decoration` type of brushes, but the decorations/patches themselves can be filled in manually on the fly, rather than through a generator.
+There are still plans to implement `MultiTile` type, which will allow you to select several different tiles at once in a certain sequence and draw in patches at once. Part of the functionality will overlap with `Decoration` type of brushes, but the decorations/patches themselves can be filled in manually on the fly, rather than through a generator.
 
 Example for a ramp generator brush:
 ```lua
