@@ -11,11 +11,11 @@ The editor supports brushes. They are defined in the lua-side and can be flexibl
   ResizeSteps = {1, 1},
   MinSize = {1, 1},
   MaxSize = {20, 20},
-  RandomizeAllowed = true, 			-- Is it possible to change tiles randomly to equivalent tiles (from the same subslot)
+  RandomizeAllowed = true, 		-- Is it possible to change tiles randomly to equivalent tiles (from the same subslot)
   FixNeighborsAllowed = true, 		-- Whether automatic changing of adjoining tiles is allowed
   TileIconsPaletteRequired = true, 	-- Whether to display a palette with icons for tile selection
   ExtendedTilesetRequired = true,
-  Generator = { 					-- decoration generator options
+  Generator = { 					   -- decoration generator options
     ["source"] = "scripts/editor/brushes/_generator_.lua", -- path to generator file
     ["option"] = {"value1", "value2" ...} -- [option : {possible values}] pairs, values type is string.
   }
