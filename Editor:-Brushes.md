@@ -23,7 +23,8 @@ The editor supports brushes. They are defined in the lua-side and can be flexibl
 ```
 Two types of brushes are currently available: 
 1. `SingleTile` Standard brush - select the tile icon you want to place on the map, and depending on the size of the brush, apply it to one or several fields of the map.
-2. `Decoration` In fact, for the sake of this type of brushes all this was originally conceived. Allows you to place pre-formed (or generated) tile sets on the map. What ramps actually are. But it doesn't have to be ramps, you can write any generator that will produce the tile patches you want. You pass to the engine the possible options for a given brush, then when the generator is called, it determines what values are selected by the user in the UI for each of the options and, based on this, generates a set of tiles.
+2. `Decoration` Allows you to place pre-formed (or generated) patches of tiles on the map. It could be ramps for example. You can write any generator that will produce the tile patches you want. You pass to the engine the possible options for a given brush, then when the generator is called, it determines what values are selected by the user in the UI[1] for each of the options and, based on this, generates a set of tiles.
+> _[1] BrushesUI automatically generates drop-down lists for each generator option so that the user can select the right combination of them to get the desired decoration._
 
 There are still plans to implement `MultyTile` type, which will allow you to select several different tiles at once in a certain sequence and draw in patches at once. Part of the functionality will overlap with `Decoration` type of brushes, but the decorations/patches themselves can be filled in manually on the fly, rather than through a generator.
 
