@@ -70,3 +70,12 @@ Load("scripts/editor/brushes/round.lua")
 Load("scripts/editor/brushes/ramp.lua")
 ```
 You should add loading of your brush file here. The new brush can then be selected from the brush drop-down list in the editor.
+
+## Editing
+For single-tile brushes three options are available in addition to the resize controls:
+
+*`Manual mode` If disabled, you can select any solid terrain tile from the tile icon palette (only they are displayed), and then you apply brush to the map, the editor will automatically fix all tiles adjacent to it. If enabled, two more options open up:
+
+*`Randomize` If enabled, the tile icon palette allows you to select only the first tiles from each subslot, and any random tile from the subslot will be applied when placed on the map. Which significantly reduces the number of displayed tiles in the tile icon palette, makes it easier to navigate between them, and improves the variety look of the map. If you want to manually select a specific tile, simply disable this option and the tile icon palette will reflect the entire tileset.
+
+*`Decoration` If enabled, the “do-not-mix” flag will be applied to the map field, and this field will not be automatically changed in a future edit when the auto-fix adjoining tiles feature is enabled.
