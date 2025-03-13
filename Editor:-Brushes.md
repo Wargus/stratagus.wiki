@@ -6,7 +6,7 @@ The editor supports brushes. They are defined in the lua-side and can be flexibl
   Type = "SingleTile", 		-- or Decoration
   Shape = "Rectangular", 	-- or Round
   Symmetric = false, 		-- can we change width and heigh independently?
-  Allign = "UpperLeft",  	-- or Center (relative to the mouse cursor)
+  Align = "UpperLeft",  	-- or Center (relative to the mouse cursor)
   Resizable = true,
   ResizeSteps = {1, 1},
   MinSize = {1, 1},
@@ -35,7 +35,7 @@ local brush = {
 	Type = "Decoration",
 	Shape =  "Rectangular",
 	Symmetric = false,
-	Allign = "Center",
+	Align = "Center",
 	Resizable = false,
 	RandomizeAllowed = true,
 	FixNeighborsAllowed = false,
