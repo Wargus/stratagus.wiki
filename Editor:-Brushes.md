@@ -69,4 +69,4 @@ Load("scripts/editor/brushes/default.lua")
 Load("scripts/editor/brushes/round.lua")
 Load("scripts/editor/brushes/ramp.lua")
 ```
-You should add your brush file loading here.
+You should add loading of your brush file here. The new brush can then be selected from the brush drop-down list in the editor.
