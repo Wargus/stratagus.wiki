@@ -60,3 +60,13 @@ local brush = {
 
 EditorAddBrush(brush)
 ```
+
+## Adding a new brush
+
+Brushes to load are defined in the `scripts/editor/brushes.lua`:
+```lua
+Load("scripts/editor/brushes/default.lua")
+Load("scripts/editor/brushes/round.lua")
+Load("scripts/editor/brushes/ramp.lua")
+```
+You should add your brush file loading here.
