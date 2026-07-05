@@ -1,30 +1,29 @@
-I could only get this to work using homebrew. I tried with macports versions of stuff,  but it had some errors. Also do not install SDL2 from the sdl website, since it leads to conflicts with the homebrew versions.
+Use of home-brew is recommended, it has most of the packages needed, the default compilers for Mac that ship with Xcode should work for the latest stratagus. SDL2 may need resigning before this will work, details after build instructions.
 
 Install the dependencies:
 ```
-brew install libpng sdl2 bzip2 ffmpeg lua@5.1 SDL2_mixer SDL2_image libogg libvorbis theora zlib libmikmod sqlite3 doxygen gcc libomp
+brew install libpng sdl2 bzip2 ffmpeg SDL2_mixer SDL2_image libogg libvorbis theora zlib libmikmod sqlite3 doxygen gcc libomp
 ```
-I needed gcc in order to compile with OpenMP, since there were some issues getting the apple native compilers to work.
 
-Homebrew does not package tolua++ currently so we have to build from source:
-```
-git clone https://github.com/LuaDist/toluapp.git
-mkdir build-tolua
-cd build-tolua
-cmake ../toluapp
-make -j$(nproc)
-sudo make install
-```
-Now clone stratagus and build:
+Now clone stratagus and build, we need to tell make to use the vendored Lua since home-brew doesn't have that old of Lua any longer:
 ```
 git clone --recurse-submodules git@github.com:Wargus/stratagus.git
 mkdir build-stratagus
 cd build-stratagus
-CXX=$(brew --prefix)/bin/g++-11 CC=$(brew --prefix)/bin/gcc-11 cmake ../stratagus
+cmake -DBUILD_VENDORED_LUA=ON -DCMAKE_BUILD_TYPE=Release ../stratagus
 make -j$(nproc)
 sudo make install
 ```
-Next I had errors using the default file limits on macOS, so I followed the directions here(https://superuser.com/a/838840).
+
+If SDL2 has code signing errors, the commands to remedy those are:
+```
+xattr -dr com.apple.quarantine /Library/Frameworks/SDL2.framework/
+xattr -dr com.apple.quarantine /Library/Frameworks/SDL2_image.framework/
+codesign --force --sign - /Library/Frameworks/SDL2.framework/Versions/A/SDL2
+codesign --force --sign - /Library/Frameworks/SDL2_image.framework/Versions/A/SDL2_image
+```
+
+If there are errors using the default file limits on macOS, follow the directions here(https://superuser.com/a/838840).
 ```
 sudo nano /Library/LaunchDaemons/limit.maxfiles.plist
 ```
